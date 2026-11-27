@@ -1,56 +1,55 @@
-export const url = "http://localhost:3000";
-const TIMEOUT_MS = 8000;
+const BASE_URL = "http://localhost:3000";
+const TIMEOUT = 8000;
 
-function makeError(type, status, message) {
+function errormaker(type, status, message) {
   return { type, status, message };
 }
 
-function httpMessage(status) {
-  if (status === 404) {
-    return "element doesnt exist";
-  }
-  if (status >= 500) {
-    return "server run into a problem , try again later";
-  }
-  return `request failed (error ${status}).`;
+function httperror(status) {
+  if (status >= 500)
+    return "the web server cannot handle your request right now";
+  if (status === 404) return "Not found";
+  return `Request failed (error ${status})`;
 }
 
-export async function request(path, { method = "GET", body } = {}) {
-  if (typeof navigator !== "undefined" && !navigator.onLine) {
-    throw makeError("offline", 0, "Check your network.");
+export async function request(path, { method = "GET", headers, body } = {}) {
+  if (typeof navigator !== "undefined" && navigator.onLine === false) {
+    throw errormaker("offline", 0, "You are offline");
   }
 
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
+  const timer = setTimeout(() => controller.abort(), TIMEOUT);
 
   let res;
   try {
-    res = await fetch(url + path, {
+    res = await fetch(BASE_URL + path, {
       method,
       headers: {
         "Content-Type": "application/json",
-        Accept: "application/json",
+        ...headers,
       },
-      body: body ? JSON.stringify(body) : undefined,
+      body: body !== undefined ? JSON.stringify(body) : undefined,
       signal: controller.signal,
     });
-  } catch (err) {
-    if (err.name === "AbortError") {
-      throw makeError("timeout", 0, "server took too long to respond");
+  } catch (error) {
+    if (error.name === "AbortError") {
+      throw errormaker("timeout", 0, "The request timed out.");
     }
-    throw makeError("network", 0, "server not available check again later");
+    throw errormaker(
+      "network",
+      0,
+      "Server not reachable. Check your connection.",
+    );
   } finally {
     clearTimeout(timer);
   }
 
   if (!res.ok) {
-    throw makeError("http", res.status, httpMessage(res.status));
+    throw errormaker("http", res.status, httperror(res.status));
   }
-
   try {
-    const text = await res.text();
-    return text ? JSON.parse(text) : null;
+    return await res.json();
   } catch {
-    throw makeError("parse", res.status, "data not readable");
+    throw fail("parse", res.status);
   }
 }

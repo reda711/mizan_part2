@@ -1,0 +1,47 @@
+{
+  "products": [
+    {
+      "id": "1",
+      "title": "Bague en or 18 carats",
+      "description": "Bague solitaire, or jaune 18 carats, taille 52.",
+      "price": 4200,
+      "status": "disponible"
+    },
+    {
+      "id": "2",
+      "title": "Lingot 100 g",
+      "description": "Lingot d'or certifié, 100 grammes, avec certificat.",
+      "price": 62000,
+      "status": "réservé"
+    },
+    {
+      "id": "3",
+      "title": "Collier en argent",
+      "description": "Collier argent 925, chaîne maille fine, 45 cm.",
+      "price": 850,
+      "status": "disponible"
+    },
+    {
+      "id": "4",
+      "title": "Pièce Louis d'or",
+      "description": "Pièce d'or ancienne, en bon état de conservation.",
+      "price": 7800,
+      "status": "vendu"
+    },
+    {
+      "id": "5",
+      "title": "Bracelet en or blanc",
+      "description": "Bracelet or blanc 18 carats, fermoir sécurisé.",
+      "price": 5600,
+      "status": "réservé"
+    },
+    {
+      "id": "6",
+      "title": "Boucles d'oreilles perles",
+      "description": "Boucles en argent avec perles de culture.",
+      "price": 1200,
+      "status": "disponible"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
