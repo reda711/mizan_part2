@@ -48,7 +48,42 @@
       <div id="list" aria-live="polite" class=""></div>
     </main>
     <div id="toasts" role="status" aria-live="polite"></div>
-    
+    <div class="" id="overlay">
+      <dialog
+        
+        id="dialog"
+        class="modal fixed top-1/2 left-1/2 -translate-1/2 backdrop:bg-black"
+      >
+      <h2 class="text-3xl font-bold">
+        Create new product
+      </h2>
+        <form novalidate="">
+          <label
+            >Titre<input name="title" maxlength="80" /><span
+              class="fe"
+              data-err="title"
+            ></span></label
+          ><label
+            >Description<textarea name="description" rows="3"></textarea
+            ><span class="fe" data-err="description"></span></label
+          ><label
+            >Prix (MAD)<input name="price" type="number" step="1" /><span
+              class="fe"
+              data-err="price"
+            ></span></label
+          ><label
+            >Statut<select name="status">
+              <option value="disponible" selected="">Disponible</option>
+              <option value="reserve">Réservé</option>
+              <option value="vendu">Vendu</option></select
+            ><span class="fe" data-err="status"></span
+          ></label>
+          <p class="ferr" role="alert"></p>
+          <button type="submit" class="primary">Enregistrer</button>
+          <button type="button" id="closebtn">Close</button>
+        </form>
+      </dialog>
+    </div>
     <script type="module" src="src/main.js"></script>
   </body>
 </html>

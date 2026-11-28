@@ -7,9 +7,20 @@ const search = document.getElementById("search");
 const add = document.getElementById("new");
 const availablity = document.getElementById("filter");
 const sort = document.getElementById("sort")
-const dialog = document.getElementById("")
-add.addEventListener("click", () => {
+const dialog = document.getElementById("dialog")
+const closebtn = document.getElementById("closebtn")
+const overlay = document.getElementById("overlay")
 
+
+closebtn.addEventListener("click", () => {
+  dialog.style.display = "none"
+  overlay.classList.toggle("overlay")
+});
+
+
+add.addEventListener("click", () => {
+  dialog.style.display= "grid"
+  overlay.classList.toggle("overlay")
 });
 
 export function normalizeName(name) {
