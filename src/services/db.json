@@ -12,7 +12,7 @@
       "title": "Lingot 100 g",
       "description": "Lingot d'or certifié, 100 grammes, avec certificat.",
       "price": 62000,
-      "status": "réservé"
+      "status": "reserve"
     },
     {
       "id": "3",
@@ -33,7 +33,7 @@
       "title": "Bracelet en or blanc",
       "description": "Bracelet or blanc 18 carats, fermoir sécurisé.",
       "price": 5600,
-      "status": "réservé"
+      "status": "reserve"
     },
     {
       "id": "6",

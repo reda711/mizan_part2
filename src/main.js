@@ -2,26 +2,84 @@ import {
   fetchAndRenderProducts,
   filetrAndRenderProducts,
   searchAndRenderProducts,
+  sortAndRenderProducts,
 } from "./ui/render.js";
+import { openDialog, closeDialog } from "./ui/modals.js";
+import { createProduct } from "./ui/products.js";
+
 const search = document.getElementById("search");
-const add = document.getElementById("new");
 const availablity = document.getElementById("filter");
-const sort = document.getElementById("sort")
-const dialog = document.getElementById("dialog")
-const closebtn = document.getElementById("closebtn")
-const overlay = document.getElementById("overlay")
+const sort = document.getElementById("sort");
+const closeBtn = document.getElementById("closebtn");
+const darkMode = document.getElementById("theme");
+const refresh = document.getElementById("refresh");
+const addForm = document.getElementById("addform");
+const titleInput = document.getElementById("titleinput");
+const titleError = document.getElementById("titleerror");
+const descriptionInput = document.getElementById("descriptioninput");
+const priceInput = document.getElementById("priceinput");
+const descError = document.getElementById("descerror");
+const priceError = document.getElementById("priceerror");
+const productSelect = document.getElementById("productselect")
 
 
-closebtn.addEventListener("click", () => {
-  dialog.style.display = "none"
-  overlay.classList.toggle("overlay")
+const validateInput = () => {
+  if (titleInput.value.length < 3 || titleInput.value.length > 80) {
+    titleError.classList.remove("hidden");
+    titleError.textContent = "Title must be between 3 and 80 letters";
+    return false
+  }
+  else{
+    titleError.classList.add("hidden");
+  }
+  if (descriptionInput.value.length <= 10) {
+    descError.classList.remove("hidden");
+    descError.textContent = "description must be atleast 10 letters";
+    return false
+  }
+  else{
+    descError.classList.add("hidden");
+  }
+  if (priceInput.value <= 0) {
+    priceError.classList.remove("hidden");
+    priceError.textContent = "price must be above 0";
+    return false
+    
+  }
+  else{
+    priceError.classList.add("hidden");
+  }
+  return true
+};
+
+const submitForm = () => {
+  const data = {}
+  data.title = titleInput.value
+  data.description = descriptionInput.value
+  data.price = priceInput.value
+  data.status = productSelect.value
+  createProduct(data);
+}
+
+
+addForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  validateInput();
+  if(validateInput){
+    submitForm()
+    fetchAndRenderProducts()
+  }
+  
 });
 
-
-add.addEventListener("click", () => {
-  dialog.style.display= "grid"
-  overlay.classList.toggle("overlay")
+refresh.addEventListener("click", () => {
+  availablity.value = "all"
+  sort.value = "date-desc"
+  search.value = ""
+  fetchAndRenderProducts();
 });
+
+fetchAndRenderProducts();
 
 export function normalizeName(name) {
   if (!name || typeof name !== "string") return "";
@@ -31,19 +89,13 @@ export function normalizeName(name) {
     .replace(/[\u0300-\u036f]/g, "")
     .trim()
     .replace(/\s+/g, " ")
-    .toLowerCase()
+    .toLowerCase();
 }
-
-fetchAndRenderProducts();
 
 search.addEventListener("input", () => {
   const searchValue = normalizeName(search.value);
   searchAndRenderProducts(searchValue);
 });
-
-const darkMode = document.getElementById("theme");
-
-darkMode.addEventListener("click", () => {});
 
 availablity.addEventListener("change", () => {
   if (availablity.value === "all") {
@@ -53,16 +105,19 @@ availablity.addEventListener("change", () => {
     filetrAndRenderProducts("disponible");
   }
   if (availablity.value === "reserve") {
-    filetrAndRenderProducts("réservé");
+    filetrAndRenderProducts("reserve");
   }
   if (availablity.value === "vendu") {
     filetrAndRenderProducts("vendu");
   }
 });
 
+sort.addEventListener("change", () => {
+  if (sort.value === "title-asc") {
+    sortAndRenderProducts()
+  }
+});
 
-sort.addEventListener("change" , () => {
-    if(sort.value === "title-asc"){
+darkMode.addEventListener("click", () => {});
 
-    }
-})
+

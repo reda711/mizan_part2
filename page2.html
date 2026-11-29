@@ -57,28 +57,29 @@
       <h2 class="text-3xl font-bold">
         Create new product
       </h2>
-        <form novalidate="">
+        <form id="addform">
           <label
-            >Titre<input name="title" maxlength="80" /><span
-              class="fe"
-              data-err="title"
-            ></span></label
+             >Titre<input id="titleinput" required name="title" maxlength="80" />
+             <p
+              id="titleerror" class="fe hidden"
+            ></p></label
           ><label
-            >Description<textarea name="description" rows="3"></textarea
-            ><span class="fe" data-err="description"></span></label
+             >Description<textarea id="descriptioninput" required name="description" rows="3"></textarea
+            ><p
+              id="descerror" class="fe hidden"
+            ></p></label
           ><label
-            >Prix (MAD)<input name="price" type="number" step="1" /><span
-              class="fe"
-              data-err="price"
-            ></span></label
+             >Prix (MAD)<input id="priceinput" required name="price" type="number" step="1" /><p
+              id="priceerror" class="fe hidden"
+            ></p></label
           ><label
-            >Statut<select name="status">
+             >Statut<select id="productselect" name="status">
               <option value="disponible" selected="">Disponible</option>
               <option value="reserve">Réservé</option>
               <option value="vendu">Vendu</option></select
             ><span class="fe" data-err="status"></span
           ></label>
-          <p class="ferr" role="alert"></p>
+          <p id="formerror" class="ferr"></p>
           <button type="submit" class="primary">Enregistrer</button>
           <button type="button" id="closebtn">Close</button>
         </form>
